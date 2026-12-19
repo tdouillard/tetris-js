@@ -1,141 +1,93 @@
-# Tetris JS 🎮
+# Tetris JS
 
-[![Hub](https://img.shields.io/badge/listed%20on-Hub-5b6cff)](https://hub.tdouillard.fr/)
+[![Hub](https://img.shields.io/badge/listed%20on-Hub-5b6cff)](https://tdouillard.github.io/hub/)
+[![codecov](https://codecov.io/gh/tdouillard/tetris-js/graph/badge.svg)](https://codecov.io/gh/tdouillard/tetris-js)
+[![CI](https://github.com/tdouillard/tetris-js/actions/workflows/ci.yml/badge.svg)](https://github.com/tdouillard/tetris-js/actions/workflows/ci.yml)
 
-A fully responsive Tetris game built with vanilla JavaScript, featuring mobile-friendly touch controls, high score tracking, and classic Tetris gameplay.
+<!-- hub: kind=game icon=blocks en="Falling-block puzzle game with touch controls and local high scores" fr="Jeu de blocs qui tombent, avec commandes tactiles et meilleurs scores locaux" de="Fallende-Blöcke-Puzzlespiel mit Touch-Steuerung und lokalen Highscores" -->
 
-<a href="docs/screenshot-menu.png"><img src="docs/screenshot-menu.png" alt="Main Menu" style="display:block;max-width:300px;width:100%;height:auto;margin:0 auto;"></a>
+A responsive Tetris game in vanilla JavaScript for desktop and mobile browsers. It has keyboard and touch controls, a ghost piece and a top-10 high score table kept in the browser.
+
+## Screenshots
+
+| Home | Playing |
+|---|---|
+| ![Home](screenshots/home.png) | ![Playing](screenshots/play.png) |
 
 ## Features
 
-### 🎯 Core Gameplay
-
-- **Complete Tetris mechanics**: All 7 classic Tetris pieces (I, O, T, S, Z, J, L)
-- **Line clearing**: Full rows are cleared with visual effects
-- **Scoring system**: Points for lines cleared, level progression, and hard drops
-- **Progressive difficulty**: Speed increases with each level
-- **Ghost piece**: Shows where the current piece will land
-
-<a href="docs/screenshot-game.png"><img src="docs/screenshot-game.png" alt="Game" style="display:block;max-width:300px;width:100%;height:auto;margin:0 auto;"></a>
-
-### 📱 Mobile-Friendly Design
-
-- **Fully responsive**: Adapts to any screen size
-- **Touch controls**: Intuitive buttons for mobile devices
-- **Swipe gestures**: Alternative touch input method
-- **Optimized layout**: Mobile-first design approach
-
-<a href="https://github.com/user-attachments/assets/bdc74586-9f77-4d75-a118-203f36bd7e31"><img src="https://github.com/user-attachments/assets/bdc74586-9f77-4d75-a118-203f36bd7e31" alt="Mobile View" style="display:block;max-width:300px;width:100%;height:auto;margin:0 auto;"></a>
-
-### 🏆 High Score System
-
-- **Local storage**: Scores are saved automatically
-- **Top 10 leaderboard**: Track your best performances
-- **Detailed stats**: Score, lines cleared, level, and date
-- **Persistent data**: Scores remain after browser restart
-
-<a href="https://github.com/user-attachments/assets/1c5d4179-05a3-4ffb-b4bd-2e314fcf6364"><img src="https://github.com/user-attachments/assets/1c5d4179-05a3-4ffb-b4bd-2e314fcf6364" alt="High Scores" style="display:block;max-width:300px;width:100%;height:auto;margin:0 auto;"></a>
-
-### 🎵 Audio & Visual Features
-
-- **Background music**: Classic Tetris theme (placeholder included)
-- **Visual effects**: Line clearing animations and piece shadows
-- **Modern UI**: Neon-style interface with smooth animations
-- **Pause functionality**: Game can be paused/resumed at any time
+- The 7 classic pieces, line clearing, levels every 10 lines, speed that rises with the level
+- Ghost piece that shows where the current piece will land
+- Keyboard controls, on-screen touch buttons and swipe gestures
+- Top-10 high scores (score, lines, level, date) saved in `localStorage`
+- Pause and resume at any time, with background music (placeholder track)
 
 ## Controls
 
-### Desktop (Keyboard)
+| Action | Keyboard | Touch |
+|---|---|---|
+| Move left / right | `←` / `→` | Swipe left / right, or the arrow buttons |
+| Soft drop | `↓` | Swipe down, or `↓` |
+| Rotate | `↑` | Tap, or `↻` |
+| Hard drop | `Space` | Swipe up, or `DROP` |
+| Pause / resume | `P` or `Esc` | `PAUSE` |
 
-- **Arrow Keys**: Move and rotate pieces
-  - `←` / `→`: Move left/right
-  - `↓`: Soft drop (faster fall)
-  - `↑`: Rotate piece
-- **Spacebar**: Hard drop (instant fall)
-- **P** or **Escape**: Pause/resume game
+Scoring: 100 / 300 / 500 / 800 × level for 1 / 2 / 3 / 4 lines, plus 2 points per cell on a hard drop.
 
-### Mobile (Touch)
+## Getting started
 
-- **Touch buttons**: On-screen controls for all actions
-- **Swipe gestures**:
-  - Swipe left/right: Move piece
-  - Swipe down: Soft drop
-  - Swipe up: Hard drop
-  - Tap: Rotate piece
+### Prerequisites
 
-## Installation & Usage
+- Node 22+ and npm
 
-1. **Clone or download** the repository
-2. **Open** `index.html` in a web browser
-3. **Start playing** - no build process required!
+### Setup
 
-For local development with a web server:
-
-```bash
-python3 -m http.server 8000
-# Then visit http://localhost:8000
+```sh
+git clone https://github.com/tdouillard/tetris-js.git
+cd tetris-js
+npm install
 ```
 
-## Project Structure
+### Run
 
-```
-tetris-js/
-├── index.html              # Main HTML file
-├── styles/
-│   └── main.css            # Responsive CSS styles
-├── src/
-│   ├── core/               # Core game logic
-│   │   ├── pieces.js       # Tetris piece definitions
-│   │   ├── board.js        # Game board management
-│   │   └── game.js         # Main game engine
-│   ├── ui/                 # User interface
-│   │   ├── renderer.js     # Canvas rendering
-│   │   ├── controls.js     # Input handling
-│   │   └── screens.js      # Screen management
-│   ├── storage/
-│   │   └── highscores.js   # High score management
-│   └── app.js              # Application initialization
-└── assets/
-    └── tetris-theme.mp3    # Background music (placeholder)
+```sh
+npm run dev      # http://localhost:5173/tetris-js/
 ```
 
-## Game Mechanics
+### Test
 
-- **Line Scoring**:
-  - Single: 100 × level
-  - Double: 300 × level
-  - Triple: 500 × level
-  - Tetris (4 lines): 800 × level
-- **Level Progression**: Every 10 lines cleared
-- **Speed Increase**: Gets faster each level
-- **Hard Drop Bonus**: 2 points per cell dropped
+Vitest is set up (jsdom, v8 coverage, files matching `src/**/*.test.js`), but the repo has no test files yet, so `npm test` and `npm run coverage` stop with "No test files found".
 
-## Browser Compatibility
+### Lint
 
-- ✅ Chrome/Chromium (recommended)
-- ✅ Firefox
-- ✅ Safari
-- ✅ Edge
-- ✅ Mobile browsers (iOS Safari, Chrome Mobile)
+```sh
+npm run lint     # ESLint, warnings only for now
+```
 
-## Technical Features
+## Project structure
 
-- **Vanilla JavaScript**: No frameworks or dependencies
-- **Canvas Rendering**: Smooth 60fps gameplay
-- **LocalStorage**: Persistent high scores
-- **Responsive Design**: CSS Grid and Flexbox
-- **Touch Events**: Full mobile support
-- **Keyboard Handling**: Proper key repeat and prevention
+```
+index.html            page with the menu, game, high score and game-over screens
+src/app.js            starts the app and runs the game loop
+src/core/             pieces, board and game engine (scoring, levels)
+src/ui/               canvas rendering, keyboard/touch input, screen switching
+src/storage/          high scores in localStorage
+styles/main.css       responsive styles
+assets/               background music (placeholder)
+screenshots/          README screenshots
+```
 
-## Customization
+To customize it, piece colors are in `src/core/pieces.js`, scoring in `src/core/game.js`, key bindings in `src/ui/controls.js` and styles in `styles/main.css`.
 
-The game can be easily customized by modifying:
+## Contributing
 
-- **Colors**: Edit piece colors in `src/core/pieces.js`
-- **Scoring**: Modify point values in `src/core/game.js`
-- **Styling**: Update CSS in `styles/main.css`
-- **Controls**: Change key bindings in `src/ui/controls.js`
+1. Create a branch: `feat/<topic>` or `fix/<topic>`.
+2. `npm run lint` reports no errors. Add tests under `src/` (`*.test.js`) for new logic.
+3. Commits follow Conventional Commits (`feat:`, `fix:`, `docs:`, `chore:`).
+4. Open a PR against `dev` with a short description, and a screenshot for UI changes.
+
+Details in [CONTRIBUTING.md](CONTRIBUTING.md). Coding agents: see [AGENTS.md](AGENTS.md).
 
 ## License
 
-Open source - feel free to use, modify, and distribute!
+The repo has no license file.
