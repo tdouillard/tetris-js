@@ -1,7 +1,6 @@
 # Tetris JS
 
 [![Hub](https://img.shields.io/badge/listed%20on-Hub-5b6cff)](https://tdouillard.github.io/hub/)
-[![codecov](https://codecov.io/gh/tdouillard/tetris-js/graph/badge.svg)](https://codecov.io/gh/tdouillard/tetris-js)
 [![CI](https://github.com/tdouillard/tetris-js/actions/workflows/ci.yml/badge.svg)](https://github.com/tdouillard/tetris-js/actions/workflows/ci.yml)
 
 <!-- hub: kind=game icon=blocks en="Falling-block puzzle game with touch controls and local high scores" fr="Jeu de blocs qui tombent, avec commandes tactiles et meilleurs scores locaux" de="Fallende-Blöcke-Puzzlespiel mit Touch-Steuerung und lokalen Highscores" -->
@@ -57,6 +56,8 @@ npm run dev      # http://localhost:5173/tetris-js/
 ### Test
 
 Vitest is set up (jsdom, v8 coverage, files matching `src/**/*.test.js`), but the repo has no test files yet, so `npm test` and `npm run coverage` stop with "No test files found".
+
+CI already uploads coverage to Codecov, so the Codecov badge can be added once tests exist.
 
 ### Lint
 
