@@ -1,5 +1,7 @@
 # Tetris JS 🎮
 
+[![Hub](https://img.shields.io/badge/listed%20on-Hub-5b6cff)](https://hub.tdouillard.fr/)
+
 A fully responsive Tetris game built with vanilla JavaScript, featuring mobile-friendly touch controls, high score tracking, and classic Tetris gameplay.
 
 <a href="docs/screenshot-menu.png"><img src="docs/screenshot-menu.png" alt="Main Menu" style="display:block;max-width:300px;width:100%;height:auto;margin:0 auto;"></a>
