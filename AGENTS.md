@@ -10,7 +10,7 @@
 - Vanilla JavaScript, HTML canvas, CSS; Vite for the dev server, Vitest + jsdom + `@vitest/coverage-v8` for tests.
 - `index.html` loads the scripts in `src/` as classic `<script>` tags (no ES modules), in dependency order: `core/` → `storage/` → `ui/` → `app.js`.
 - `src/core/`: pieces, board, game engine. `src/ui/`: renderer, controls, screens. `src/storage/highscores.js`: `localStorage`.
-- CI: `.github/workflows/ci.yml` runs the coverage and uploads `coverage/lcov.info` to Codecov. The default branch is `dev`.
+- CI: `.github/workflows/ci.yml` runs lint and build on pushes to `dev` and on pull requests. The default branch is `dev`.
 
 ## Conventions
 - Conventional Commits, one topic per PR, PRs against `dev`.

@@ -7,6 +7,8 @@
 
 A responsive Tetris game in vanilla JavaScript for desktop and mobile browsers. It has keyboard and touch controls, a ghost piece and a top-10 high score table kept in the browser.
 
+**Live:** https://tdouillard.github.io/tetris-js/
+
 ## Screenshots
 
 | Home | Playing |
@@ -57,13 +59,17 @@ npm run dev      # http://localhost:5173/tetris-js/
 
 Vitest is set up (jsdom, v8 coverage, files matching `src/**/*.test.js`), but the repo has no test files yet, so `npm test` and `npm run coverage` stop with "No test files found".
 
-CI already uploads coverage to Codecov, so the Codecov badge can be added once tests exist.
+Once tests exist, add the Hub tests and coverage badges (see the Hub README, *Test badges*).
 
 ### Lint
 
 ```sh
 npm run lint     # ESLint, warnings only for now
 ```
+
+### Deploy
+
+Pushes to `dev` build `dist/` and deploy it with GitHub Pages (Actions). The game is served at https://tdouillard.github.io/tetris-js/.
 
 ## Project structure
 
