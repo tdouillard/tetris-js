@@ -1,5 +1,8 @@
 name: Deploy to GitHub Pages
 
+# The game is plain scripts that share globals (no ES modules), so Vite's build drops them.
+# Publish the source files as they are: index.html, src/, styles/ and assets/.
+
 on:
   push:
     branches: [dev]
@@ -19,16 +22,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-          cache: npm
-      - run: npm ci
-      - run: npm run build
+      - name: Stage the site
+        run: |
+          mkdir _site
+          cp -r index.html src styles assets _site/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: ./dist
+          path: ./_site
   deploy:
     needs: build
     runs-on: ubuntu-latest

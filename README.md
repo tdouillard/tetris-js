@@ -69,7 +69,7 @@ npm run lint     # ESLint, warnings only for now
 
 ### Deploy
 
-Pushes to `dev` build `dist/` and deploy it with GitHub Pages (Actions). The game is served at https://tdouillard.github.io/tetris-js/.
+Pushes to `dev` deploy the source files as they are (`index.html`, `src/`, `styles/`, `assets/`) with GitHub Pages (Actions). There is no bundling: the scripts are classic scripts sharing globals, which `npm run build` cannot bundle (its `dist/` has no game code). The game is served at https://tdouillard.github.io/tetris-js/.
 
 ## Project structure
 
