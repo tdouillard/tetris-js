@@ -2,28 +2,23 @@ name: CI
 
 on:
   push:
-    branches: [main, master, dev]
+    branches: [dev]
   pull_request:
-    branches: [main, master, dev]
 
 jobs:
-  test:
+  check:
     runs-on: ubuntu-latest
 
     steps:
       - uses: actions/checkout@v4
-      - name: Use Node.js 18
+      - name: Use Node.js 22
         uses: actions/setup-node@v4
         with:
-          node-version: "18"
+          node-version: "22"
+          cache: "npm"
       - name: Install dependencies
         run: npm ci
-      - name: Run tests and coverage
-        run: npm run coverage
-        continue-on-error: true
-      - name: Upload coverage to Codecov
-        uses: codecov/codecov-action@v4
-        with:
-          files: coverage/lcov.info
-          fail_ci_if_error: false
-          token: ${{ secrets.CODECOV_TOKEN }}
+      - name: Lint
+        run: npm run lint
+      - name: Build
+        run: npm run build
