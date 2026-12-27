@@ -11,10 +11,11 @@
 - `index.html` loads the scripts in `src/` as classic `<script>` tags (no ES modules), in dependency order: `core/` → `storage/` → `ui/` → `app.js`.
 - `src/core/`: pieces, board, game engine. `src/ui/`: renderer, controls, screens. `src/storage/highscores.js`: `localStorage`.
 - CI: `.github/workflows/ci.yml` runs lint and build on pushes to `dev` and on pull requests. The default branch is `dev`.
-- Deploy: `.github/workflows/deploy-gh-pages.yml` publishes `index.html`, `src/`, `styles/` and `assets/` unbundled. Any new top-level folder the page loads must be added to its copy step. `npm run build` output is not deployed (it drops the classic scripts).
+- Deploy: `.github/workflows/deploy-gh-pages.yml` publishes `index.html`, `package.json`, `src/`, `styles/` and `assets/` unbundled (the page reads its version from `package.json`). Any new top-level folder or file the page loads must be added to its copy step. `npm run build` output is not deployed (it drops the classic scripts).
 
 ## Conventions
 - Conventional Commits, one topic per PR, PRs against `dev`.
+- Every change users can notice adds a version at the top of `CHANGELOG.md` in the same commit or PR (feature = minor, fix = patch; docs, CI and internal changes need none) and sets it in `package.json` and `package-lock.json`. CI checks it.
 - No new dependency without a reason in the PR.
 - Tests go next to the code as `src/**/*.test.js`.
 

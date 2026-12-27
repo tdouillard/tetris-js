@@ -51,6 +51,7 @@ class TetrisApp {
             
             // Handle initial screen
             this.screens.showMenu();
+            this.showVersion();
             
             console.log('Tetris app initialized successfully');
             
@@ -146,6 +147,21 @@ class TetrisApp {
             // Update UI elements
             this.screens.updateGameUI(gameState);
         }
+    }
+
+    // Shows the version from package.json (deployed next to index.html).
+    // The version is only read here: nothing else in the page hard-codes it.
+    showVersion() {
+        const element = document.getElementById('app-version');
+        if (!element) return;
+        fetch('package.json', { cache: 'no-cache' })
+            .then(response => (response.ok ? response.json() : null))
+            .then(pkg => {
+                if (pkg && pkg.version) element.textContent = `Version ${pkg.version}`;
+            })
+            .catch(() => {
+                // No version shown if package.json cannot be read
+            });
     }
 
     showError(message) {

@@ -69,12 +69,13 @@ npm run lint     # ESLint, warnings only for now
 
 ### Deploy
 
-Pushes to `dev` deploy the source files as they are (`index.html`, `src/`, `styles/`, `assets/`) with GitHub Pages (Actions). There is no bundling: the scripts are classic scripts sharing globals, which `npm run build` cannot bundle (its `dist/` has no game code). The game is served at https://tdouillard.github.io/tetris-js/.
+Pushes to `dev` deploy the source files as they are (`index.html`, `package.json`, `src/`, `styles/`, `assets/`) with GitHub Pages (Actions). The page reads its version from `package.json`. There is no bundling: the scripts are classic scripts sharing globals, which `npm run build` cannot bundle (its `dist/` has no game code). The game is served at https://tdouillard.github.io/tetris-js/.
 
 ## Project structure
 
 ```
 index.html            page with the menu, game, high score and game-over screens
+CHANGELOG.md          versions and what changed for players
 src/app.js            starts the app and runs the game loop
 src/core/             pieces, board and game engine (scoring, levels)
 src/ui/               canvas rendering, keyboard/touch input, screen switching

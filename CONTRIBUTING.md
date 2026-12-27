@@ -18,6 +18,10 @@ Use npm (CI installs with `npm ci` from `package-lock.json`).
 5. For UI changes, update the PNGs in `screenshots/` (1280x800) and attach a screenshot to the PR.
 6. Open the PR against `dev` with a short description of what changed and why.
 
+## Versions
+
+Every change players can notice adds a version at the top of [CHANGELOG.md](CHANGELOG.md) in the same PR: a feature bumps the minor version, a fix bumps the patch. Set the same version in `package.json` and `package-lock.json`. Docs, CI and internal changes need no version. CI checks the changelog.
+
 ## Commits
 
 Follow [Conventional Commits](https://www.conventionalcommits.org/): `feat:`, `fix:`, `docs:`, `test:`, `ci:`, `chore:`, `refactor:`.

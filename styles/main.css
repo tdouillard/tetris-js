@@ -392,6 +392,18 @@ body {
     animation: slideIn 0.5s ease-out;
 }
 
+/* Version, at the bottom of the start screen */
+.app-version {
+    position: absolute;
+    bottom: 1rem;
+    left: 0;
+    right: 0;
+    text-align: center;
+    font-size: 0.8rem;
+    color: #00ff88;
+    opacity: 0.5;
+}
+
 /* Dark theme adjustments for better contrast */
 @media (prefers-color-scheme: dark) {
     body {
