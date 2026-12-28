@@ -9,7 +9,7 @@
 ## Stack and layout
 - Vanilla JavaScript, HTML canvas, CSS; Vite for the dev server, Vitest + jsdom + `@vitest/coverage-v8` for tests.
 - `index.html` loads the scripts in `src/` as classic `<script>` tags (no ES modules), in dependency order: `core/` → `storage/` → `ui/` → `app.js`. The one exception is `src/ui/whats-new.js`, an ES module (`<script type="module">`) that registers `<hub-changelog>`, the version line and its "What's new" panel.
-- `vendor/hub-kit/` holds copies of three files of the Hub kit at tag `kit-v0.4.1`: `changelog.js`, `elements/changelog.js` and `elements/changelog.css`. They are copies, not edited by hand: to update them, copy them again from the Hub's kit at the new tag.
+- `vendor/hub-kit/` holds copies of three files of the Hub kit at tag `kit-v0.4.2`: `changelog.js`, `elements/changelog.js` and `elements/changelog.css`. They are copies, not edited by hand: to update them, copy them again from the Hub's kit at the new tag.
 - `src/core/`: pieces, board, game engine. `src/ui/`: renderer, controls, screens. `src/storage/highscores.js`: `localStorage`.
 - CI: `.github/workflows/ci.yml` runs lint and build on pushes to `dev` and on pull requests. The default branch is `dev`.
 - Deploy: `.github/workflows/deploy-gh-pages.yml` publishes `index.html`, `package.json`, `CHANGELOG.md`, `src/`, `styles/`, `assets/` and `vendor/` unbundled (the page reads its version from `package.json`, the "What's new" panel reads `CHANGELOG.md`). Any new top-level folder or file the page loads must be added to its copy step. `npm run build` output is not deployed (it drops the classic scripts).
