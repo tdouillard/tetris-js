@@ -22,6 +22,7 @@
     <meta name="twitter:description" content="Falling blocks in the browser">
     <meta name="twitter:image" content="https://tdouillard.github.io/tetris-js/assets/og-image.png">
     <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="vendor/hub-kit/elements/changelog.css">
     <script src="https://stats.tdouillard.fr/s.js" data-site="tetris" defer></script>
 </head>
 <body>
@@ -35,7 +36,7 @@
                     <button id="highscores-btn" class="menu-btn">HIGH SCORES</button>
                 </div>
             </div>
-            <p id="app-version" class="app-version"></p>
+            <hub-changelog id="app-version" class="app-version" app-id="tetris-js" src="CHANGELOG.md"></hub-changelog>
         </div>
 
         <!-- High Scores Screen -->
@@ -118,5 +119,6 @@
     <script src="src/ui/controls.js"></script>
     <script src="src/ui/screens.js"></script>
     <script src="src/app.js"></script>
+    <script type="module" src="src/ui/whats-new.js"></script>
 </body>
 </html>

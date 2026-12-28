@@ -1,5 +1,10 @@
 // Game controls handler for keyboard and touch input
 
+// True while the "What's new" panel is open (the kit sets this class on <html>): keys and touches belong to the panel.
+function changelogPanelOpen() {
+    return document.documentElement.classList.contains('hub-changelog-open');
+}
+
 class TetrisControls {
     constructor(game) {
         this.game = game;
@@ -29,8 +34,9 @@ class TetrisControls {
         document.addEventListener('keydown', this.handleKeyDown.bind(this));
         document.addEventListener('keyup', this.handleKeyUp.bind(this));
         
-        // Prevent default behavior for game keys
+        // Prevent default behavior for game keys (not while the panel is open: its keys scroll and activate its buttons)
         document.addEventListener('keydown', (event) => {
+            if (changelogPanelOpen()) return;
             if (this.keyBindings[event.code] || this.keyBindings[event.key]) {
                 event.preventDefault();
             }
@@ -48,7 +54,9 @@ class TetrisControls {
         const minSwipeDistance = 30;
         const maxTapDuration = 200;
 
+        // While the panel is open the touches are left alone, so the panel can scroll.
         gameCanvas.addEventListener('touchstart', (event) => {
+            if (changelogPanelOpen()) return;
             event.preventDefault();
             const touch = event.touches[0];
             touchStartX = touch.clientX;
@@ -57,10 +65,12 @@ class TetrisControls {
         }, { passive: false });
 
         gameCanvas.addEventListener('touchmove', (event) => {
+            if (changelogPanelOpen()) return;
             event.preventDefault();
         }, { passive: false });
 
         gameCanvas.addEventListener('touchend', (event) => {
+            if (changelogPanelOpen()) return;
             event.preventDefault();
             if (event.touches.length > 0) return;
 
@@ -148,6 +158,7 @@ class TetrisControls {
     }
 
     handleKeyDown(event) {
+        if (changelogPanelOpen()) return;
         if (!this.game || !this.game.isPlaying) return;
 
         const action = this.keyBindings[event.code] || this.keyBindings[event.key];
@@ -206,6 +217,8 @@ class TetrisControls {
     }
 
     handleAction(action) {
+        // Also stops a key repeat that was running when the panel opened.
+        if (changelogPanelOpen()) return;
         if (!this.game || !this.game.isPlaying || this.game.isGameOver) {
             return;
         }

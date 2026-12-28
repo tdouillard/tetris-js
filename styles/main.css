@@ -392,16 +392,24 @@ body {
     animation: slideIn 0.5s ease-out;
 }
 
-/* Version, at the bottom of the start screen */
+/* Version line, at the bottom of the start screen: <hub-changelog> (vendor/hub-kit/elements/changelog.css draws it) */
 .app-version {
     position: absolute;
     bottom: 1rem;
     left: 0;
     right: 0;
-    text-align: center;
-    font-size: 0.8rem;
-    color: #00ff88;
-    opacity: 0.5;
+}
+
+/* Colours of the "What's new" panel and the version line: the game's neon green on its dark blue */
+:root {
+    --hcl-bg: #1a1a3e;
+    --hcl-text: #d9ffec;
+    --hcl-mute: #00ff88;
+    --hcl-accent: #00ff88;
+    --hcl-on-accent: #0f0f23;
+    --hcl-line: rgba(0, 255, 136, 0.25);
+    --hcl-radius: 8px;
+    --hcl-font: 'Courier New', monospace;
 }
 
 /* Dark theme adjustments for better contrast */

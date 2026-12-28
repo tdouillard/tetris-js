@@ -149,15 +149,16 @@ class TetrisApp {
         }
     }
 
-    // Shows the version from package.json (deployed next to index.html).
+    // Gives the version from package.json (deployed next to index.html) to the version line, <hub-changelog>,
+    // which shows it and opens the "What's new" panel. The element may be upgraded after this runs: it reads the attribute then.
     // The version is only read here: nothing else in the page hard-codes it.
     showVersion() {
-        const element = document.getElementById('app-version');
-        if (!element) return;
+        const line = document.getElementById('app-version');
+        if (!line) return;
         fetch('package.json', { cache: 'no-cache' })
             .then(response => (response.ok ? response.json() : null))
             .then(pkg => {
-                if (pkg && pkg.version) element.textContent = `Version ${pkg.version}`;
+                if (pkg && pkg.version) line.setAttribute('version', pkg.version);
             })
             .catch(() => {
                 // No version shown if package.json cannot be read

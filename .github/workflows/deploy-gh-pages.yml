@@ -1,7 +1,8 @@
 name: Deploy to GitHub Pages
 
 # The game is plain scripts that share globals (no ES modules), so Vite's build drops them.
-# Publish the source files as they are: index.html, package.json (the page reads its version), src/, styles/ and assets/.
+# Publish the source files as they are: index.html, package.json (the page reads its version), CHANGELOG.md (the "What's new"
+# panel reads it), src/, styles/, assets/ and vendor/ (the copy of the Hub kit's changelog panel).
 
 on:
   push:
@@ -25,7 +26,7 @@ jobs:
       - name: Stage the site
         run: |
           mkdir _site
-          cp -r index.html package.json src styles assets _site/
+          cp -r index.html package.json CHANGELOG.md src styles assets vendor _site/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

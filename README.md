@@ -22,6 +22,7 @@ A responsive Tetris game in vanilla JavaScript for desktop and mobile browsers. 
 - Keyboard controls, on-screen touch buttons and swipe gestures
 - Top-10 high scores (score, lines, level, date) saved in `localStorage`
 - Pause and resume at any time, with background music (placeholder track)
+- The version at the bottom of the start screen opens a "What's new" panel with the changes of each version
 
 ## Controls
 
@@ -69,7 +70,7 @@ npm run lint     # ESLint, warnings only for now
 
 ### Deploy
 
-Pushes to `dev` deploy the source files as they are (`index.html`, `package.json`, `src/`, `styles/`, `assets/`) with GitHub Pages (Actions). The page reads its version from `package.json`. There is no bundling: the scripts are classic scripts sharing globals, which `npm run build` cannot bundle (its `dist/` has no game code). The game is served at https://tdouillard.github.io/tetris-js/.
+Pushes to `dev` deploy the source files as they are (`index.html`, `package.json`, `CHANGELOG.md`, `src/`, `styles/`, `assets/`, `vendor/`) with GitHub Pages (Actions). The page reads its version from `package.json` and the "What's new" panel reads `CHANGELOG.md`. There is no bundling: the scripts are classic scripts sharing globals, which `npm run build` cannot bundle (its `dist/` has no game code). The game is served at https://tdouillard.github.io/tetris-js/.
 
 ## Project structure
 
@@ -80,6 +81,8 @@ src/app.js            starts the app and runs the game loop
 src/core/             pieces, board and game engine (scoring, levels)
 src/ui/               canvas rendering, keyboard/touch input, screen switching
 src/storage/          high scores in localStorage
+src/ui/whats-new.js   registers the version line and its "What's new" panel
+vendor/hub-kit/       copies of the Hub kit's changelog panel (not edited by hand)
 styles/main.css       responsive styles
 assets/               background music (placeholder)
 screenshots/          README screenshots
